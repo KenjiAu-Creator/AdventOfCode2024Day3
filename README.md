@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Advent of Code 2024 - Day 3: Mull It Over
+# Part 1
+## Problem Constraints
+The goal of the program is to multiply some numbers. Invalid characters should be ignored.
 
-## Getting Started
+For example, consider the following section of corrupted memory:
 
-First, run the development server:
+x**mul(2,4)**%&mul[3,7]!@^do_not_**mul(5,5)**+mul(32,64]then(**mul(11,8)****mul(8,5)**)
+Only the four highlighted sections are real mul instructions. Adding up the result of each instruction produces 161 (2*4 + 5*5 + 11*8 + 8*5)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Design Decisions
+- Initial thought is to check each element in the string to find the **mul** to know where to begin parsing numbers.
+- Second thought is that the string should be able to be split into an array
+- Lastly landed on using Regular Expressions to target the desired string patterns.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# Part 2
+There are two new instructions you'll need to handle:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- The do() instruction enables future mul instructions.
+- The don't() instruction disables future mul instructions.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Initially consider all multiplies as do until we hit a don't().
+Do not add any of the products until we have another do().
 
-## Learn More
+For example:
+x**mul(2,4)**&mul[3,7]!^**don't()**_mul(5,5)+mul(32,64](mul(11,8)un**do()**?**mul(8,5)**)
+This time, the sum of the results is 48 (2 * 4 + 8 * 5)
 
-To learn more about Next.js, take a look at the following resources:
+## Design Decisions
+## Complexity
+### Part 1
+- Time complexity: **O(2 ^ N)** since we are using the built in String.match function any we are using a complex Regex pattern. At best we have **O(n)**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Part 2
+- Time complexity: Same as part 1 as we are adding another pattern
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Lessons learned
+- This problem served as a good refresher on Regex
 
-## Deploy on Vercel
+## Problem Link
+The core problem and information can be found at: https://adventofcode.com/2024/day/3
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Installation
+To run this repo simply clone it down to your machine.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then run:
+`npm install`
+
+Next to initiate the testing run:
+`npm test`
