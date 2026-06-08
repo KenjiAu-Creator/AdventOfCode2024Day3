@@ -36,6 +36,7 @@ This time, the sum of the results is 48 (2 * 4 + 8 * 5)
 
 ## Lessons learned
 - This problem served as a good refresher on Regex
+- The resource for Regex used: https://www.rexegg.com/regex-quickstart.php
 
 ## Problem Link
 The core problem and information can be found at: https://adventofcode.com/2024/day/3
